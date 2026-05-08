@@ -1,0 +1,309 @@
+@import "tailwindcss";
+
+/* ─── TopShelf Design System — TailwindCSS v4 ─── */
+@theme {
+  /* Colors */
+  --color-cream: #F6F4EF;
+  --color-cream-dark: #EDE9E0;
+  --color-charcoal: #111111;
+  --color-muted: #6B6B6B;
+  --color-muted-light: #9B9B9B;
+  --color-card: #FFFFFF;
+  --color-border: #E8E5DE;
+  --color-border-light: #F0EDE6;
+  --color-accent: #C8B89A;
+  --color-accent-warm: #D4A574;
+  --color-sale: #C75050;
+  --color-success: #4CAF50;
+  --color-overlay: rgba(0, 0, 0, 0.4);
+
+  /* Typography */
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  
+  /* Spacing */
+  --spacing-section: 6rem;
+  --spacing-section-sm: 4rem;
+  
+  /* Border Radius */
+  --radius-card: 16px;
+  --radius-button: 100px;
+  --radius-input: 12px;
+  --radius-badge: 6px;
+  
+  /* Shadows */
+  --shadow-card: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-card-hover: 0 10px 40px rgba(0, 0, 0, 0.08);
+  --shadow-navbar: 0 1px 0 rgba(0, 0, 0, 0.05);
+  --shadow-drawer: -4px 0 30px rgba(0, 0, 0, 0.1);
+  
+  /* Animation */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --duration-fast: 200ms;
+  --duration-normal: 350ms;
+  --duration-slow: 600ms;
+  
+  /* Z-Index */
+  --z-announcement: 50;
+  --z-navbar: 40;
+  --z-drawer: 60;
+  --z-modal: 70;
+  --z-toast: 80;
+
+  /* Container */
+  --container-max: 1400px;
+  --container-padding: 1.5rem;
+}
+
+/* ─── Base Styles ─── */
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--color-cream);
+  color: var(--color-charcoal);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--color-charcoal);
+  color: var(--color-cream);
+}
+
+/* ─── Scrollbar ─── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-border);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-muted-light);
+}
+
+/* ─── Typography ─── */
+h1, h2, h3, h4, h5, h6 {
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+/* ─── Container ─── */
+.container-main {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding-left: var(--container-padding);
+  padding-right: var(--container-padding);
+}
+
+/* ─── Glass Effect ─── */
+.glass {
+  background: rgba(246, 244, 239, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.glass-white {
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+/* ─── Image Zoom ─── */
+.img-zoom {
+  overflow: hidden;
+}
+
+.img-zoom img {
+  transition: transform 0.7s var(--ease-out-expo);
+}
+
+.img-zoom:hover img {
+  transform: scale(1.06);
+}
+
+/* ─── Button Styles ─── */
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  background: var(--color-charcoal);
+  color: var(--color-cream);
+  border-radius: var(--radius-button);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: all var(--duration-normal) var(--ease-out-expo);
+  cursor: pointer;
+  border: none;
+  text-decoration: none;
+}
+
+.btn-primary:hover {
+  background: #2a2a2a;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  background: transparent;
+  color: var(--color-charcoal);
+  border: 1.5px solid var(--color-charcoal);
+  border-radius: var(--radius-button);
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  transition: all var(--duration-normal) var(--ease-out-expo);
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btn-secondary:hover {
+  background: var(--color-charcoal);
+  color: var(--color-cream);
+  transform: translateY(-1px);
+}
+
+/* ─── Badge ─── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.625rem;
+  border-radius: var(--radius-badge);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.badge-sale {
+  background: var(--color-sale);
+  color: white;
+}
+
+.badge-best-seller {
+  background: var(--color-charcoal);
+  color: white;
+}
+
+.badge-clearance {
+  background: var(--color-accent-warm);
+  color: white;
+}
+
+.badge-new {
+  background: var(--color-success);
+  color: white;
+}
+
+/* ─── Card ─── */
+.product-card {
+  background: var(--color-card);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  transition: box-shadow var(--duration-normal) var(--ease-out-expo);
+}
+
+.product-card:hover {
+  box-shadow: var(--shadow-card-hover);
+}
+
+/* ─── Skeleton ─── */
+@keyframes skeleton-pulse {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+.skeleton {
+  background: var(--color-border);
+  border-radius: 8px;
+  animation: skeleton-pulse 1.8s ease-in-out infinite;
+}
+
+/* ─── Announcement Bar ─── */
+.announcement-marquee {
+  display: flex;
+  white-space: nowrap;
+  animation: marquee 30s linear infinite;
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ─── Star Rating ─── */
+.star-rating {
+  display: inline-flex;
+  gap: 2px;
+}
+
+/* ─── Hide scrollbar for carousels ─── */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* ─── Responsive Typography ─── */
+@media (max-width: 768px) {
+  :root {
+    --spacing-section: 3.5rem;
+    --container-padding: 1rem;
+  }
+}
+
+/* ─── Gradient Overlays ─── */
+.gradient-overlay {
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.5) 0%, transparent 60%);
+}
+
+/* ─── Focus Styles ─── */
+*:focus-visible {
+  outline: 2px solid var(--color-charcoal);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ─── Link Underline Animation ─── */
+.link-underline {
+  position: relative;
+  text-decoration: none;
+}
+
+.link-underline::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  width: 0;
+  height: 1px;
+  background: currentColor;
+  transition: width var(--duration-normal) var(--ease-out-expo);
+}
+
+.link-underline:hover::after {
+  width: 100%;
+}

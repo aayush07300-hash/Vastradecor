@@ -1,0 +1,237 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─── Users ──────────────────────────────────────────
+enum Role {
+  USER
+  ADMIN
+}
+
+model User {
+  id           String    @id @default(cuid())
+  name         String
+  email        String    @unique
+  passwordHash String?
+  role         Role      @default(USER)
+  avatar       String?
+  provider     String?   // "email" | "google"
+  providerId   String?
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  addresses Address[]
+  orders    Order[]
+  reviews   Review[]
+  wishlist  Wishlist[]
+
+  @@map("users")
+}
+
+model Address {
+  id        String  @id @default(cuid())
+  userId    String
+  firstName String
+  lastName  String
+  street    String
+  apartment String?
+  city      String
+  state     String
+  zip       String
+  country   String
+  phone     String
+  isDefault Boolean @default(false)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("addresses")
+}
+
+// ─── Products ───────────────────────────────────────
+model Category {
+  id          String  @id @default(cuid())
+  title       String
+  slug        String  @unique
+  image       String?
+  description String?
+
+  products Product[]
+
+  @@map("categories")
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  title       String
+  slug        String   @unique
+  description String
+  price       Float
+  salePrice   Float?
+  inventory   Int      @default(0)
+  images      String[]
+  categoryId  String
+  tags        String[]
+  isFeatured  Boolean  @default(false)
+  isBestSeller Boolean @default(false)
+  isOnSale    Boolean  @default(false)
+  isClearance Boolean  @default(false)
+  isNew       Boolean  @default(false)
+  isPublished Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  category   Category       @relation(fields: [categoryId], references: [id])
+  variants   ProductVariant[]
+  reviews    Review[]
+  orderItems OrderItem[]
+  wishlist   Wishlist[]
+
+  @@map("products")
+}
+
+model ProductVariant {
+  id        String @id @default(cuid())
+  productId String
+  size      String?
+  color     String?
+  colorHex  String?
+  inventory Int    @default(0)
+  price     Float?
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@map("product_variants")
+}
+
+model Review {
+  id        String   @id @default(cuid())
+  productId String
+  userId    String
+  rating    Int
+  title     String?
+  comment   String
+  createdAt DateTime @default(now())
+
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("reviews")
+}
+
+// ─── Orders ─────────────────────────────────────────
+enum PaymentStatus {
+  PENDING
+  PAID
+  FAILED
+  REFUNDED
+}
+
+enum ShippingStatus {
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+}
+
+model Order {
+  id              String         @id @default(cuid())
+  userId          String
+  totalPrice      Float
+  subtotal        Float
+  shipping        Float
+  tax             Float
+  discount        Float          @default(0)
+  paymentStatus   PaymentStatus  @default(PENDING)
+  shippingStatus  ShippingStatus @default(PROCESSING)
+  stripePaymentId String?
+  couponCode      String?
+
+  // Shipping address (denormalized)
+  shipFirstName String
+  shipLastName  String
+  shipStreet    String
+  shipApartment String?
+  shipCity      String
+  shipState     String
+  shipZip       String
+  shipCountry   String
+  shipPhone     String
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user  User        @relation(fields: [userId], references: [id])
+  items OrderItem[]
+
+  @@map("orders")
+}
+
+model OrderItem {
+  id        String @id @default(cuid())
+  orderId   String
+  productId String
+  quantity  Int
+  price     Float
+  size      String?
+  color     String?
+
+  order   Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id])
+
+  @@map("order_items")
+}
+
+// ─── Coupons ────────────────────────────────────────
+enum DiscountType {
+  PERCENT
+  FIXED
+}
+
+model Coupon {
+  id            String       @id @default(cuid())
+  code          String       @unique
+  discountType  DiscountType
+  discountValue Float
+  minPurchase   Float        @default(0)
+  maxUses       Int          @default(0)
+  usedCount     Int          @default(0)
+  isActive      Boolean      @default(true)
+  expiresAt     DateTime?
+  createdAt     DateTime     @default(now())
+
+  @@map("coupons")
+}
+
+// ─── Wishlist ───────────────────────────────────────
+model Wishlist {
+  id        String   @id @default(cuid())
+  userId    String
+  productId String
+  createdAt DateTime @default(now())
+
+  user    User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, productId])
+  @@map("wishlists")
+}
+
+// ─── Banners ────────────────────────────────────────
+model Banner {
+  id         String  @id @default(cuid())
+  title      String
+  subtitle   String?
+  image      String
+  link       String
+  buttonText String  @default("Shop Now")
+  isActive   Boolean @default(true)
+  position   Int     @default(0)
+  createdAt  DateTime @default(now())
+
+  @@map("banners")
+}

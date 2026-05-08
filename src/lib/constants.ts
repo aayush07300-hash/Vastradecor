@@ -1,0 +1,905 @@
+import type { Product, Category, Testimonial, NavigationItem, FooterSection, Banner } from "@/types";
+
+// ─── Navigation ─────────────────────────────────────
+export const SITE_NAME = "TOPSHELF";
+export const SITE_TAGLINE = "Everyday Celebrations";
+export const SITE_DESCRIPTION =
+  "Shop Topshelf for affordable clothing, homeware, and everyday essentials. Discover modern styles, quality basics, and great value across every category.";
+
+export const NAV_LINKS: NavigationItem[] = [
+  { label: "Shop All", href: "/collections/all" },
+  { label: "Men", href: "/collections/men" },
+  { label: "Women", href: "/collections/women" },
+  { label: "Homeware", href: "/collections/homeware" },
+  { label: "Special Buys", href: "/collections/specials" },
+  { label: "On Sale", href: "/collections/sale" },
+];
+
+export const TOP_BAR_LINKS: NavigationItem[] = [
+  { label: "Help Centre", href: "/faq" },
+  { label: "Find a Store", href: "/contact" },
+  { label: "Contact", href: "/contact" },
+];
+
+export const FOOTER_SECTIONS: FooterSection[] = [
+  {
+    title: "Company",
+    links: [
+      { label: "About Us", href: "/about" },
+      { label: "Find a Store", href: "/contact" },
+    ],
+  },
+  {
+    title: "Shop",
+    links: [
+      { label: "Shop All", href: "/collections/all" },
+      { label: "Men", href: "/collections/men" },
+      { label: "Women", href: "/collections/women" },
+      { label: "Homeware", href: "/collections/homeware" },
+      { label: "Specials", href: "/collections/specials" },
+      { label: "On Sale", href: "/collections/sale" },
+      { label: "My Cart", href: "/cart" },
+    ],
+  },
+  {
+    title: "Support",
+    links: [
+      { label: "Sizing Guide", href: "/help/sizing-guide" },
+      { label: "Shipping", href: "/help/shipping" },
+      { label: "Returns", href: "/help/returns" },
+      { label: "FAQ's", href: "/faq" },
+      { label: "Contact", href: "/contact" },
+    ],
+  },
+];
+
+// ─── Categories ─────────────────────────────────────
+export const CATEGORIES: Category[] = [
+  {
+    id: "cat-1",
+    title: "Tops",
+    slug: "tops",
+    image: "https://images.unsplash.com/photo-1562157873-818bc0726f68?w=600&h=700&fit=crop",
+    description: "Discover our curated collection of premium tops",
+    productCount: 12,
+  },
+  {
+    id: "cat-2",
+    title: "Pants",
+    slug: "pants",
+    image: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=600&h=700&fit=crop",
+    description: "Tailored pants for every occasion",
+    productCount: 8,
+  },
+  {
+    id: "cat-3",
+    title: "Outerwear",
+    slug: "outerwear",
+    image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600&h=700&fit=crop",
+    description: "Layer up in style with our outerwear collection",
+    productCount: 6,
+  },
+  {
+    id: "cat-4",
+    title: "Dresses",
+    slug: "dresses",
+    image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&h=700&fit=crop",
+    description: "Elegant dresses for every moment",
+    productCount: 10,
+  },
+  {
+    id: "cat-5",
+    title: "Pajamas",
+    slug: "pajamas",
+    image: "https://images.unsplash.com/photo-1631947430066-48c30d57b943?w=600&h=700&fit=crop",
+    description: "Comfortable loungewear and sleepwear",
+    productCount: 5,
+  },
+  {
+    id: "cat-6",
+    title: "Chairs",
+    slug: "chairs",
+    image: "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=600&h=700&fit=crop",
+    description: "Modern chairs for your living space",
+    productCount: 4,
+  },
+  {
+    id: "cat-7",
+    title: "Decorative",
+    slug: "decorative",
+    image: "https://images.unsplash.com/photo-1616046229478-9901c5536a45?w=600&h=700&fit=crop",
+    description: "Beautiful decorative pieces for your home",
+    productCount: 8,
+  },
+];
+
+// ─── Products ───────────────────────────────────────
+export const PRODUCTS: Product[] = [
+  // ── Men's Collection ──
+  {
+    id: "prod-1",
+    title: "Slim Fit Chinos",
+    slug: "men-slim-fit-chinos",
+    description: "Tailored slim-fit chinos crafted from premium stretch cotton. Features a modern slim silhouette with a comfortable mid-rise waist, side pockets, and a clean finish. Perfect for both casual and smart-casual occasions.",
+    price: 79,
+    inventory: 45,
+    images: [
+      "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?w=800&h=1000&fit=crop",
+      "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?w=800&h=1000&fit=crop",
+    ],
+    category: "Pants",
+    categorySlug: "men",
+    tags: ["pants", "men", "chinos", "slim-fit"],
+    sizes: ["S", "M", "L", "XL"],
+    colors: [
+      { name: "Khaki", hex: "#C3B091" },
+      { name: "Navy", hex: "#1B2A4A" },
+      { name: "Black", hex: "#111111" },
+    ],
+    isFeatured: true,
+    isBestSeller: true,
+    isOnSale: false,
+    isClearance: false,
+    isNew: false,
+    rating: 4.7,
+    reviewCount: 128,
+    createdAt: "2025-12-01",
+  },
+  {
+    id: "prod-2",
+    title: "Athletic Jogger Pants",
+    slug: "men-athletic-jogger-pants",
+    description: "Performance jogger pants with a relaxed fit and tapered leg. Made from soft French terry with moisture-wicking properties. Elastic waistband with drawcord, zippered pockets, and ribbed cuffs.",
+    price: 59,
+    inventory: 60,
+    images: [
+      "https://images.unsplash.com/photo-1552902865-b72c031ac5ea?w=800&h=1000&fit=crop",
+      "https://images.unsplash.com/photo-1580906853305-0e4e52d2e2e4?w=800&h=1000&fit=crop",
+    ],
+    category: "Pants",
+    categorySlug: "men",
+    tags: ["pants", "men", "joggers", "athletic"],
+    sizes: ["S", "M", "L", "XL", "XXL"],
+    colors: [
+      { name: "Charcoal", hex: "#36454F" },
+      { name: "Black", hex: "#111111" },
+    ],
+    isFeatured: false,
+    isBestSeller: false,
+    isOnSale: false,
+    isClearance: false,
+    isNew: true,
+    rating: 4.5,
+    reviewCount: 87,
+    createdAt: "2026-01-15",
+  },
+  {
+    id: "prod-3",
+    title: "Classic Denim Jeans",
+    slug: "men-classic-denim-jeans",
+    description: "Timeless straight-leg denim jeans in premium Japanese selvedge denim. Classic 5-pocket design with button fly. Worn-in comfort that gets better with age.",
+    price: 89,
+    inventory: 30,
+    images: [
+      "https://images.unsplash.com/photo-1542272604-787c3835535d?w=800&h=1000&fit=crop",
+      "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=800&h=1000&fit=crop",
+    ],
+    category: "Pants",
+    categorySlug: "men",
+    tags: ["pants", "men", "denim", "jeans"],
+    sizes: ["28", "30", "32", "34", "36"],
+    colors: [
+      { name: "Indigo", hex: "#3F5277" },
+      { name: "Washed Blue", hex: "#6B8FAD" },
+    ],
+    isFeatured: true,
+    isBestSeller: true,
+    isOnSale: false,
+    isClearance: false,
+    isNew: false,
+    rating: 4.8,
+    reviewCount: 215,
+    createdAt: "2025-10-01",
+  },
+  {
+    id: "prod-4",
+    title: "Oxford Button-Down Shirt",
+    slug: "men-oxford-button-down",
+    description: "Classic Oxford button-down shirt in premium brushed cotton. Features a relaxed fit, button-down collar, and back box pleat. A wardrobe essential for every man.",
+    price: 65,
+    inventory: 55,
+    images: [
+      "https://images.unsplash.com/photo-1602810318383-e386cc2a3ccf?w=800&h=1000&fit=crop",
+      "https://images.unsplash.com/photo-1598033129183-c4f50c736c10?w=800&h=1000&fit=crop",
+    ],
+    category: "Clothing Tops",
+    categorySlug: "men",
+    tags: ["tops", "men", "shirt", "oxford"],
+    sizes: ["S", "M", "L", "XL"],
+    colors: [
+      { name: "White", hex: "#FAFAF8" },
+      { name: "Light Blue", hex: "#B5C7D3" },
+      { name: "Pink", hex: "#E8C4C4" },
+    ],
+    isFeatured: false,
+    isBestSeller: false,
+    isOnSale: false,
+    isClearance: false,
+    isNew: true,
+    rating: 4.6,
+    reviewCount: 64,
+    createdAt: "2026-02-01",
+  },
+  {
+    id: "prod-5",
+    title: "Merino Wool Sweater",
+    slug: "men-merino-wool-sweater",
+    description: "Luxuriously soft crew neck sweater in 100% Australian merino wool. Lightweight yet warm, with ribbed cuffs and hem. Perfect layering piece for cooler months.",
+    price: 119,
+    salePrice: 89,
+    inventory: 20,
+    images: [
+      "https://images.unsplash.com/photo-1638718212828-e38bfc7ca6c4?w=800&h=1000&fit=crop",
+      "https://images.unsplash.com/photo-1614975059251-992f11792571?w=800&h=1000&fit=crop",
+    ],
+    category: "Outerwear",
+    categorySlug: "men",
+    tags: ["outerwear", "men", "sweater", "merino"],
+    sizes: ["S", "M", "L", "XL"],
+    colors: [
+      { name: "Oatmeal", hex: "#D4C5A9" },
+      { name: "Charcoal", hex: "#36454F" },
+    ],
+    isFeatured: true,
+    isBestSeller: false,
+    isOnSale: true,
+    isClearance: false,
+    isNew: false,
+    rating: 4.9,
+    reviewCount: 73,
+    createdAt: "2025-11-15",
+  },
+
+  // ── Women's Collection ──
+  {
+    id: "prod-6",
+    title: "Classic Linen Button Shirt",
+    slug: "women-classic-linen-button-shirt",
+    description: "Effortlessly chic linen button-down shirt with a relaxed oversized fit. Crafted from 100% French linen that softens with every wash. Drop shoulders, rounded hem, and mother-of-pearl buttons.",
+    price: 59,
+    inventory: 40,
+    images: [
+      "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=800&h=1000&fit=crop",
+      "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=800&h=1000&fit=crop",
+    ],
+    category: "Clothing Tops",
+    categorySlug: "women",
+    tags: ["tops", "women", "linen", "shirt"],
+    sizes: ["XS", "S", "M", "L"],
+    colors: [
+      { name: "White", hex: "#FAFAF8" },
+      { name: "Sand", hex: "#C2B280" },
+    ],
+    isFeatured: false,
+    isBestSeller: false,
+    isOnSale: false,
+    isClearance: false,
+    isNew: false,
+    rating: 4.6,
+    reviewCount: 92,
+    createdAt: "2025-12-10",
+  },
+  {
+    id: "prod-7",
+    title: "Cotton Lounge Shorts",
+    slug: "women-cotton-lounge-shorts",
+    description: "Ultra-soft cotton lounge shorts with an elastic waistband and drawcord. High-rise fit with side pockets. Perfect for relaxing at home or casual summer outings.",
+    price: 35,
+    inventory: 70,
+    images: [
+      "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=800&h=1000&fit=crop",
+      "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=800&h=1000&fit=crop",
+    ],
+    category: "Shorts",
+    categorySlug: "women",
+    tags: ["shorts", "women", "lounge", "cotton"],
+    sizes: ["XS", "S", "M", "L"],
+    colors: [
+      { name: "Sage", hex: "#B2AC88" },
+      { name: "Cream", hex: "#F5F0E1" },
+    ],
+    isFeatured: false,
+    isBestSeller: false,
+    isOnSale: false,
+    isClearance: false,
+    isNew: false,
+    rating: 4.4,
+    reviewCount: 56,
+    createdAt: "2026-01-20",
+  },
+  {
+    id: "prod-8",
+    title: "Ribbed Cotton Top",
+    slug: "women-ribbed-tank-top",
+    description: "A wardrobe staple — fitted ribbed tank top in organic cotton. Scoop neckline with clean edge finishing. Layer under blazers or wear alone for effortless style.",
+    price: 29,
+    inventory: 100,
+    images: [
+      "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=800&h=1000&fit=crop",
+      "https://images.unsplash.com/photo-1485462537746-965f33f7f6a7?w=800&h=1000&fit=crop",
+    ],
+    category: "Clothing Tops",
+    categorySlug: "women",
+    tags: ["tops", "women", "cotton", "basics"],
+    sizes: ["XS", "S", "M", "L", "XL"],
+    colors: [
+      { name: "White", hex: "#FAFAF8" },
+      { name: "Black", hex: "#111111" },
+      { name: "Oat", hex: "#D4C5A9" },
+    ],
+    isFeatured: false,
+    isBestSeller: false,
+    isOnSale: false,
+    isClearance: false,
+    isNew: false,
+    rating: 4.3,
+    reviewCount: 145,
+    createdAt: "2025-09-01",
+  },
+  {
+    id: "prod-9",
+    title: "Cropped Denim Jeans",
+    slug: "women-cropped-denim-jeans",
+    description: "High-rise cropped straight leg jeans in premium stretch denim. Vintage-inspired washed finish with classic 5-pocket styling. Sits at the ankle for a modern, clean silhouette.",
+    price: 89,
+    inventory: 35,
+    images: [
+      "https://images.unsplash.com/photo-1541099649105-f69ad21f3246?w=800&h=1000&fit=crop",
+      "https://images.unsplash.com/photo-1584370848010-d7fe6bc767ec?w=800&h=1000&fit=crop",
+    ],
+    category: "Pants",
+    categorySlug: "women",
+    tags: ["pants", "women", "denim", "cropped"],
+    sizes: ["24", "26", "28", "30", "32"],
+    colors: [
+      { name: "Light Wash", hex: "#A8B8C8" },
+      { name: "Dark Wash", hex: "#2C3E50" },
+    ],
+    isFeatured: false,
+    isBestSeller: true,
+    isOnSale: false,
+    isClearance: false,
+    isNew: false,
+    rating: 4.7,
+    reviewCount: 198,
+    createdAt: "2025-11-01",
+  },
+  {
+    id: "prod-10",
+    title: "Cropped Knit Sweater",
+    slug: "women-cropped-knit-sweater",
+    description: "Cozy cropped sweater in a chunky knit. Relaxed fit with dropped shoulders and ribbed trims. A versatile piece that pairs perfectly with high-waist pants or skirts.",
+    price: 79,
+    inventory: 25,
+    images: [
+      "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=800&h=1000&fit=crop",
+      "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=800&h=1000&fit=crop",
+    ],
+    category: "Outerwear",
+    categorySlug: "women",
+    tags: ["outerwear", "women", "knit", "sweater"],
+    sizes: ["XS", "S", "M", "L"],
+    colors: [
+      { name: "Cream", hex: "#F5F0E1" },
+      { name: "Dusty Rose", hex: "#D4A0A0" },
+    ],
+    isFeatured: false,
+    isBestSeller: false,
+    isOnSale: false,
+    isClearance: true,
+    isNew: false,
+    rating: 4.5,
+    reviewCount: 67,
+    createdAt: "2025-10-15",
+  },
+  {
+    id: "prod-11",
+    title: "Pleated Midi Skirt",
+    slug: "women-pleated-midi-skirt",
+    description: "Elegant pleated midi skirt with a flowing silhouette. High-waist design with a hidden side zipper. The knife-pleat detailing creates beautiful movement with every step.",
+    price: 79,
+    salePrice: 59,
+    inventory: 18,
+    images: [
+      "https://images.unsplash.com/photo-1583496661160-fb5886a0aaaa?w=800&h=1000&fit=crop",
+      "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800&h=1000&fit=crop",
+    ],
+    category: "Skirts",
+    categorySlug: "women",
+    tags: ["skirts", "women", "pleated", "midi"],
+    sizes: ["XS", "S", "M", "L"],
+    colors: [
+      { name: "Black", hex: "#111111" },
+      { name: "Olive", hex: "#808000" },
+    ],
+    isFeatured: false,
+    isBestSeller: false,
+    isOnSale: true,
+    isClearance: true,
+    isNew: false,
+    rating: 4.6,
+    reviewCount: 41,
+    createdAt: "2025-08-01",
+  },
+  {
+    id: "prod-12",
+    title: "Wide Leg Tailored Trousers",
+    slug: "women-wide-leg-tailored-trousers",
+    description: "Sophisticated wide-leg trousers in a fluid crepe fabric. High-rise waist with pressed center creases for a polished look. Fully lined for a luxurious drape.",
+    price: 79,
+    inventory: 30,
+    images: [
+      "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=800&h=1000&fit=crop",
+      "https://images.unsplash.com/photo-1509631179647-0177331693ae?w=800&h=1000&fit=crop",
+    ],
+    category: "Pants",
+    categorySlug: "women",
+    tags: ["pants", "women", "trousers", "wide-leg"],
+    sizes: ["XS", "S", "M", "L"],
+    colors: [
+      { name: "Black", hex: "#111111" },
+      { name: "Taupe", hex: "#B38B6D" },
+    ],
+    isFeatured: false,
+    isBestSeller: false,
+    isOnSale: false,
+    isClearance: false,
+    isNew: false,
+    rating: 4.8,
+    reviewCount: 76,
+    createdAt: "2025-12-20",
+  },
+  {
+    id: "prod-13",
+    title: "Silk Slip Dress",
+    slug: "women-silk-slip-dress",
+    description: "Minimalist silk slip dress with adjustable spaghetti straps. Bias cut for a flattering drape that skims the body. V-neckline with delicate lace trim at the bust.",
+    price: 149,
+    salePrice: 109,
+    inventory: 12,
+    images: [
+      "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800&h=1000&fit=crop",
+      "https://images.unsplash.com/photo-1572804013309-59a88b7e92f1?w=800&h=1000&fit=crop",
+    ],
+    category: "Dresses",
+    categorySlug: "women",
+    tags: ["dresses", "women", "silk", "evening"],
+    sizes: ["XS", "S", "M", "L"],
+    colors: [
+      { name: "Champagne", hex: "#F7E7CE" },
+      { name: "Black", hex: "#111111" },
+    ],
+    isFeatured: true,
+    isBestSeller: false,
+    isOnSale: true,
+    isClearance: false,
+    isNew: false,
+    rating: 4.9,
+    reviewCount: 34,
+    createdAt: "2025-11-20",
+  },
+
+  // ── Homeware Collection ──
+  {
+    id: "prod-14",
+    title: "Decorative Ceramic Bowl",
+    slug: "home-decorative-ceramic-bowl",
+    description: "Handcrafted decorative ceramic bowl with an organic shape and matte finish. Perfect as a centerpiece or for holding keys, jewelry, and small items. Each piece is unique.",
+    price: 19,
+    salePrice: 12,
+    inventory: 50,
+    images: [
+      "https://images.unsplash.com/photo-1610701596007-11502861dcfa?w=800&h=1000&fit=crop",
+      "https://images.unsplash.com/photo-1616046229478-9901c5536a45?w=800&h=1000&fit=crop",
+    ],
+    category: "Decorative Bowls",
+    categorySlug: "homeware",
+    tags: ["decorative", "homeware", "ceramic", "bowl"],
+    isFeatured: false,
+    isBestSeller: false,
+    isOnSale: true,
+    isClearance: true,
+    isNew: false,
+    rating: 4.3,
+    reviewCount: 28,
+    createdAt: "2025-10-01",
+  },
+  {
+    id: "prod-15",
+    title: "Warm Desk Lamp",
+    slug: "home-minimal-desk-lamp",
+    description: "Scandinavian-inspired desk lamp with an adjustable arm and warm-tone LED. Matte metal base with a solid wood accent. Creates the perfect ambiance for reading or working.",
+    price: 69,
+    salePrice: 49,
+    inventory: 22,
+    images: [
+      "https://images.unsplash.com/photo-1507473885765-e6ed057ab6fe?w=800&h=1000&fit=crop",
+      "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=800&h=1000&fit=crop",
+    ],
+    category: "Desk Lamps",
+    categorySlug: "homeware",
+    tags: ["lamps", "homeware", "desk", "lighting"],
+    isFeatured: false,
+    isBestSeller: false,
+    isOnSale: true,
+    isClearance: false,
+    isNew: false,
+    rating: 4.7,
+    reviewCount: 45,
+    createdAt: "2025-09-15",
+  },
+  {
+    id: "prod-16",
+    title: "Framed Wall Art Print",
+    slug: "home-framed-wall-art-print",
+    description: "Museum-quality framed art print on heavyweight matte paper. Minimalist abstract design in neutral tones. Solid wood frame with UV-protective glass.",
+    price: 89,
+    salePrice: 59,
+    inventory: 15,
+    images: [
+      "https://images.unsplash.com/photo-1513519245088-0e12902e35ca?w=800&h=1000&fit=crop",
+      "https://images.unsplash.com/photo-1572375992501-4b0892d50c69?w=800&h=1000&fit=crop",
+    ],
+    category: "Prints",
+    categorySlug: "homeware",
+    tags: ["prints", "homeware", "wall-art", "framed"],
+    isFeatured: false,
+    isBestSeller: false,
+    isOnSale: true,
+    isClearance: true,
+    isNew: false,
+    rating: 4.5,
+    reviewCount: 33,
+    createdAt: "2025-08-20",
+  },
+  {
+    id: "prod-17",
+    title: "Linen Cushion Cover",
+    slug: "home-linen-cushion-cover",
+    description: "Premium stonewashed linen cushion cover with hidden zipper closure. Soft, textured fabric that adds warmth and character to any sofa or bed. 50x50cm.",
+    price: 39,
+    inventory: 80,
+    images: [
+      "https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=800&h=1000&fit=crop",
+      "https://images.unsplash.com/photo-1616627547584-bf28cee262db?w=800&h=1000&fit=crop",
+    ],
+    category: "Decorative",
+    categorySlug: "homeware",
+    tags: ["cushion", "homeware", "linen", "decor"],
+    isFeatured: false,
+    isBestSeller: false,
+    isOnSale: false,
+    isClearance: false,
+    isNew: true,
+    rating: 4.4,
+    reviewCount: 59,
+    createdAt: "2026-02-01",
+  },
+  {
+    id: "prod-18",
+    title: "Woven Rattan Chair",
+    slug: "home-woven-rattan-chair",
+    description: "Handwoven rattan accent chair with a natural wood frame. Wide, curved backrest and generous seat. A statement piece that brings warmth and texture to any room.",
+    price: 299,
+    inventory: 8,
+    images: [
+      "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=800&h=1000&fit=crop",
+      "https://images.unsplash.com/photo-1592078615290-033ee584e267?w=800&h=1000&fit=crop",
+    ],
+    category: "Chairs",
+    categorySlug: "homeware",
+    tags: ["chairs", "homeware", "rattan", "accent"],
+    isFeatured: true,
+    isBestSeller: false,
+    isOnSale: false,
+    isClearance: false,
+    isNew: false,
+    rating: 4.8,
+    reviewCount: 22,
+    createdAt: "2025-12-05",
+  },
+  {
+    id: "prod-19",
+    title: "Ceramic Vase Set",
+    slug: "home-ceramic-vase-set",
+    description: "Set of three ceramic vases in varying heights and organic shapes. Matte bisque finish in neutral cream tones. Display alone or with dried florals for an artful arrangement.",
+    price: 49,
+    inventory: 35,
+    images: [
+      "https://images.unsplash.com/photo-1616046229478-9901c5536a45?w=800&h=1000&fit=crop",
+      "https://images.unsplash.com/photo-1578500494198-246f612d3b3d?w=800&h=1000&fit=crop",
+    ],
+    category: "Decorative",
+    categorySlug: "homeware",
+    tags: ["vase", "homeware", "ceramic", "set"],
+    isFeatured: false,
+    isBestSeller: true,
+    isOnSale: false,
+    isClearance: false,
+    isNew: false,
+    rating: 4.6,
+    reviewCount: 87,
+    createdAt: "2025-10-10",
+  },
+  {
+    id: "prod-20",
+    title: "Cotton Throw Blanket",
+    slug: "home-cotton-throw-blanket",
+    description: "Oversized cotton throw blanket with fringe detailing. Waffle-weave texture adds visual interest while remaining lightweight and breathable. 150x200cm.",
+    price: 69,
+    inventory: 40,
+    images: [
+      "https://images.unsplash.com/photo-1584100936595-c0654b55a2e2?w=800&h=1000&fit=crop",
+      "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&h=1000&fit=crop",
+    ],
+    category: "Decorative",
+    categorySlug: "homeware",
+    tags: ["blanket", "homeware", "cotton", "throw"],
+    isFeatured: false,
+    isBestSeller: false,
+    isOnSale: false,
+    isClearance: false,
+    isNew: true,
+    rating: 4.5,
+    reviewCount: 42,
+    createdAt: "2026-01-25",
+  },
+
+  // ── Specials ──
+  {
+    id: "prod-21",
+    title: "Silk Pajama Set",
+    slug: "silk-pajama-set",
+    description: "Luxurious silk pajama set featuring a relaxed-fit button-down top and matching drawstring pants. Crafted from Grade 6A mulberry silk for an unparalleled sleeping experience.",
+    price: 159,
+    salePrice: 119,
+    inventory: 15,
+    images: [
+      "https://images.unsplash.com/photo-1631947430066-48c30d57b943?w=800&h=1000&fit=crop",
+      "https://images.unsplash.com/photo-1586105251261-72a756497a11?w=800&h=1000&fit=crop",
+    ],
+    category: "Pajamas",
+    categorySlug: "specials",
+    tags: ["pajamas", "specials", "silk", "set"],
+    sizes: ["S", "M", "L"],
+    colors: [
+      { name: "Ivory", hex: "#FFFFF0" },
+      { name: "Blush", hex: "#DE5D83" },
+    ],
+    isFeatured: true,
+    isBestSeller: false,
+    isOnSale: true,
+    isClearance: false,
+    isNew: false,
+    rating: 4.9,
+    reviewCount: 56,
+    createdAt: "2025-11-10",
+  },
+  {
+    id: "prod-22",
+    title: "Linen Robe",
+    slug: "linen-robe",
+    description: "Lightweight linen robe with a relaxed kimono-style cut. Features a self-tie belt, patch pockets, and rolled cuffs. The ultimate loungewear essential.",
+    price: 89,
+    inventory: 28,
+    images: [
+      "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=800&h=1000&fit=crop",
+      "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=800&h=1000&fit=crop",
+    ],
+    category: "Pajamas",
+    categorySlug: "specials",
+    tags: ["pajamas", "specials", "linen", "robe"],
+    sizes: ["S/M", "L/XL"],
+    colors: [
+      { name: "Natural", hex: "#E8DCC8" },
+      { name: "Sage", hex: "#B2AC88" },
+    ],
+    isFeatured: false,
+    isBestSeller: false,
+    isOnSale: false,
+    isClearance: false,
+    isNew: true,
+    rating: 4.7,
+    reviewCount: 31,
+    createdAt: "2026-02-10",
+  },
+  {
+    id: "prod-23",
+    title: "Velvet Lounge Sofa",
+    slug: "home-velvet-lounge-sofa",
+    description: "Statement velvet sofa with clean lines and solid wood legs. Generously padded seats and high-density foam cushions for exceptional comfort. Available in a range of rich jewel tones.",
+    price: 899,
+    salePrice: 699,
+    inventory: 4,
+    images: [
+      "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=800&h=1000&fit=crop",
+      "https://images.unsplash.com/photo-1540574163026-643ea20ade25?w=800&h=1000&fit=crop",
+    ],
+    category: "Couches",
+    categorySlug: "homeware",
+    tags: ["couches", "homeware", "velvet", "sofa"],
+    colors: [
+      { name: "Forest Green", hex: "#228B22" },
+      { name: "Navy", hex: "#1B2A4A" },
+    ],
+    isFeatured: true,
+    isBestSeller: false,
+    isOnSale: true,
+    isClearance: false,
+    isNew: false,
+    rating: 4.8,
+    reviewCount: 18,
+    createdAt: "2025-09-01",
+  },
+  {
+    id: "prod-24",
+    title: "Cotton Pajama Shorts Set",
+    slug: "cotton-pajama-shorts-set",
+    description: "Breathable cotton pajama set with a loose-fit tee and coordinating drawstring shorts. Enzyme-washed for incredible softness from the first wear. Perfect for warm weather sleeping.",
+    price: 49,
+    inventory: 50,
+    images: [
+      "https://images.unsplash.com/photo-1631947430066-48c30d57b943?w=800&h=1000&fit=crop",
+      "https://images.unsplash.com/photo-1591195853828-11db59a44f6b?w=800&h=1000&fit=crop",
+    ],
+    category: "Pajamas",
+    categorySlug: "specials",
+    tags: ["pajamas", "specials", "cotton", "shorts"],
+    sizes: ["XS", "S", "M", "L", "XL"],
+    colors: [
+      { name: "Stripe", hex: "#B0C4DE" },
+      { name: "White", hex: "#FAFAF8" },
+    ],
+    isFeatured: false,
+    isBestSeller: true,
+    isOnSale: false,
+    isClearance: false,
+    isNew: false,
+    rating: 4.5,
+    reviewCount: 93,
+    createdAt: "2025-12-15",
+  },
+];
+
+// ─── Testimonials ───────────────────────────────────
+export const TESTIMONIALS: Testimonial[] = [
+  {
+    id: "test-1",
+    name: "Mark G.",
+    title: "Great everyday quality",
+    comment:
+      "I was pleasantly surprised by the quality for the price. The fabric feels durable but still soft, and it's comfortable enough to wear all day. I've already ordered a few more colours because they've quickly become a staple in my wardrobe. Definitely a great option if you want something simple, reliable, and easy to style.",
+    rating: 5,
+  },
+  {
+    id: "test-2",
+    name: "Lisa P.",
+    title: "Perfect for daily wear",
+    comment:
+      "These pieces are exactly what I was looking for. The fit is comfortable without feeling oversized, and the material holds up well after multiple washes. I like that the design is simple but still looks clean and modern. It's the kind of clothing you can throw on every day and know it will look good.",
+    rating: 5,
+  },
+  {
+    id: "test-3",
+    name: "Jenny G.",
+    title: "Great value for the price",
+    comment:
+      "Honestly one of the best purchases I've made recently. The quality feels much higher than I expected, and everything fits true to size. I've worn it several times already and it still looks brand new. If you're after affordable basics that still feel well made, this is a great choice.",
+    rating: 5,
+  },
+  {
+    id: "test-4",
+    name: "Arthur C.",
+    title: "Exactly what I needed",
+    comment:
+      "The comfort level is amazing. The fabric is soft and breathable, which makes it perfect for everyday use. I also appreciate that the design is simple and versatile enough to work with almost anything in my closet. It's rare to find something that balances comfort and style this well.",
+    rating: 5,
+  },
+];
+
+// ─── Banners ────────────────────────────────────────
+export const HERO_BANNERS: Banner[] = [
+  {
+    id: "banner-1",
+    title: "Everyday Celebrations",
+    subtitle: "Whether you're hosting a dinner party or a quiet night in.",
+    image: "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=1600&h=900&fit=crop",
+    link: "/collections/all",
+    buttonText: "Shop Now",
+    isActive: true,
+    position: 0,
+  },
+  {
+    id: "banner-2",
+    title: "50% OFF",
+    subtitle: "On your cart when you spend over $250. Limited time applies*",
+    image: "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=1600&h=900&fit=crop",
+    link: "/collections/homeware",
+    buttonText: "Shop Now",
+    isActive: true,
+    position: 1,
+  },
+  {
+    id: "banner-3",
+    title: "Everyday Celebrations",
+    subtitle: "Whether you're hosting a dinner party or a quiet night in.",
+    image: "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=1600&h=900&fit=crop",
+    link: "/collections/specials",
+    buttonText: "Shop Now",
+    isActive: true,
+    position: 2,
+  },
+];
+
+// ─── Homeware Tabs ──────────────────────────────────
+export const HOMEWARE_TABS = [
+  { label: "Desk Lamps", slug: "lamps" },
+  { label: "Wall Art", slug: "prints" },
+  { label: "Chairs", slug: "chairs" },
+  { label: "Decorative", slug: "decorative" },
+  { label: "Couches", slug: "couches" },
+];
+
+// ─── Social Images ──────────────────────────────────
+export const SOCIAL_IMAGES = [
+  "https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?w=400&h=400&fit=crop",
+  "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?w=400&h=400&fit=crop",
+  "https://images.unsplash.com/photo-1616046229478-9901c5536a45?w=400&h=400&fit=crop",
+  "https://images.unsplash.com/photo-1567538096630-e0c55bd6374c?w=400&h=400&fit=crop",
+  "https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=400&h=400&fit=crop",
+  "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=400&h=400&fit=crop",
+];
+
+// ─── Helper Functions ───────────────────────────────
+export function getProductsByCategory(categorySlug: string): Product[] {
+  if (categorySlug === "all") return PRODUCTS;
+  if (categorySlug === "sale") return PRODUCTS.filter((p) => p.isOnSale);
+  return PRODUCTS.filter((p) => p.categorySlug === categorySlug);
+}
+
+export function getProductBySlug(slug: string): Product | undefined {
+  return PRODUCTS.find((p) => p.slug === slug);
+}
+
+export function getFeaturedProducts(): Product[] {
+  return PRODUCTS.filter((p) => p.isFeatured);
+}
+
+export function getSaleProducts(): Product[] {
+  return PRODUCTS.filter((p) => p.isOnSale);
+}
+
+export function getBestSellers(): Product[] {
+  return PRODUCTS.filter((p) => p.isBestSeller);
+}
+
+export function getNewArrivals(): Product[] {
+  return PRODUCTS.filter((p) => p.isNew);
+}
+
+export function getRelatedProducts(product: Product, limit = 4): Product[] {
+  return PRODUCTS.filter(
+    (p) => p.id !== product.id && (p.categorySlug === product.categorySlug || p.category === product.category)
+  ).slice(0, limit);
+}
+
+export function searchProducts(query: string): Product[] {
+  const q = query.toLowerCase();
+  return PRODUCTS.filter(
+    (p) =>
+      p.title.toLowerCase().includes(q) ||
+      p.description.toLowerCase().includes(q) ||
+      p.category.toLowerCase().includes(q) ||
+      p.tags.some((t) => t.includes(q))
+  );
+}
