@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { authenticateRequest } from "@/lib/auth";
 
@@ -15,7 +16,7 @@ export async function GET(
 
     const { id } = await params;
 
-    const where: any = { id };
+    const where: Prisma.OrderWhereInput = { id };
     if (user.role !== "ADMIN") {
       where.userId = user.userId;
     }

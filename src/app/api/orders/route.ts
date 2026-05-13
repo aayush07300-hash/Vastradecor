@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { Prisma, ShippingStatus } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { rateLimit } from "@/lib/rate-limit";
 import { createOrderSchema } from "@/lib/validations";
@@ -21,8 +22,10 @@ export async function GET(req: NextRequest) {
     const status = searchParams.get("status");
 
     // Rule #4: Role-based access — users see only their own orders
-    const where: any = user.role === "ADMIN" ? {} : { userId: user.userId };
-    if (status) where.shippingStatus = status;
+    const where: Prisma.OrderWhereInput = user.role === "ADMIN" ? {} : { userId: user.userId };
+    if (status && (Object.values(ShippingStatus) as string[]).includes(status)) {
+      where.shippingStatus = status as ShippingStatus;
+    }
 
     const [orders, total] = await Promise.all([
       prisma.order.findMany({
@@ -76,7 +79,7 @@ export async function POST(req: NextRequest) {
 
     // Validate products and calculate totals
     let subtotal = 0;
-    const orderItems: any[] = [];
+    const orderItems: Prisma.OrderItemCreateWithoutOrderInput[] = [];
 
     for (const item of items) {
       const product = await prisma.product.findUnique({

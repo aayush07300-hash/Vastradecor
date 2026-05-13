@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/db";
 import { rateLimit } from "@/lib/rate-limit";
 import { createProductSchema, updateProductSchema } from "@/lib/validations";
@@ -22,7 +23,7 @@ export async function GET(req: NextRequest) {
     const isFeatured = searchParams.get("featured");
 
     // Build where clause — Rule #5: ORM-only, no string concat
-    const where: any = { isPublished: true };
+    const where: Prisma.ProductWhereInput = { isPublished: true };
 
     if (category && category !== "all") {
       where.category = { slug: category };
@@ -45,7 +46,7 @@ export async function GET(req: NextRequest) {
     if (isFeatured === "true") where.isFeatured = true;
 
     // Build orderBy — whitelist allowed sort values
-    const sortOptions: Record<string, any> = {
+    const sortOptions: Record<string, Prisma.ProductOrderByWithRelationInput> = {
       "price-asc": { price: "asc" },
       "price-desc": { price: "desc" },
       "newest": { createdAt: "desc" },
