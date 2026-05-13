@@ -121,7 +121,7 @@ export default function NewProductPage() {
               { key: "isNew", label: "New Arrival" },
             ].map((flag) => (
               <label key={flag.key} className="flex items-center gap-3 cursor-pointer">
-                <input type="checkbox" checked={(formData as any)[flag.key]} onChange={(e) => setFormData({...formData, [flag.key]: e.target.checked})} className="w-4 h-4 rounded" />
+                <input type="checkbox" checked={formData[flag.key as keyof typeof formData] as boolean} onChange={(e) => setFormData({...formData, [flag.key]: e.target.checked})} className="w-4 h-4 rounded" />
                 <span className="text-sm">{flag.label}</span>
               </label>
             ))}
